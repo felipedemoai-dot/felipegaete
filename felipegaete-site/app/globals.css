@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --hope: #efedea;
+  --light: #dad5c8;
+  --future: #1a1815;
+  --essence: #b6b0a8;
+  --change: #8c8881;
+  --background: var(--hope);
+  --foreground: var(--future);
+  --card: var(--hope);
+  --card-foreground: var(--future);
+  --primary: var(--future);
+  --primary-foreground: var(--hope);
+  --secondary: var(--light);
+  --secondary-foreground: var(--future);
+  --muted: var(--light);
+  --muted-foreground: #6b665d;
+  --accent: var(--essence);
+  --accent-foreground: var(--future);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #d8d3c7;
+  --input: #d8d3c7;
+  --ring: var(--change);
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-mw-sans), 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --color-hope: var(--hope);
+  --color-light: var(--light);
+  --color-future: var(--future);
+  --color-essence: var(--essence);
+  --color-change: var(--change);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground; }
+  ::selection { background-color: var(--future); color: var(--hope); }
+}
